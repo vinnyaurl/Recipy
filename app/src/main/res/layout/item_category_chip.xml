@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Category chip for horizontal RecyclerViews (Home + Search).
+     Set selection from Java with chip.setChecked(true/false). -->
+<com.google.android.material.chip.Chip xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/chipCategory"
+    style="@style/Widget.RF.Chip.Category"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="@dimen/rf_space_sm"
+    tools:checked="true"
+    tools:text="Seafood" />

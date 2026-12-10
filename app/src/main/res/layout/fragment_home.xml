@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/scrollHome"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/rf_cream"
+    android:clipToPadding="false"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="@dimen/rf_space_lg">
+
+        <!-- Greeting header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/rf_screen_padding"
+            android:paddingTop="@dimen/rf_space_sm"
+            android:paddingEnd="@dimen/rf_screen_padding"
+            android:paddingBottom="@dimen/rf_space_md">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvGreeting"
+                    style="@style/TextAppearance.RF.BodySmall"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/home_greeting_default"
+                    android:textStyle="bold"
+                    tools:text="Hello, Nadia Putri" />
+
+                <TextView
+                    android:id="@+id/tvHomeHeadline"
+                    style="@style/TextAppearance.RF.Headline"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/home_headline" />
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/btnProfileShortcut"
+                android:layout_width="@dimen/rf_icon_button_large"
+                android:layout_height="@dimen/rf_icon_button_large"
+                android:layout_marginStart="@dimen/rf_space_md"
+                android:background="@drawable/bg_circle_white_stroke"
+                android:contentDescription="@string/cd_open_profile"
+                android:padding="8dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_person_filled"
+                app:tint="@color/rf_primary" />
+        </LinearLayout>
+
+        <!-- Search bar (tap opens the Search tab) -->
+        <LinearLayout
+            android:id="@+id/layoutSearchBar"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/rf_field_height"
+            android:layout_marginStart="@dimen/rf_screen_padding"
+            android:layout_marginEnd="@dimen/rf_screen_padding"
+            android:layout_marginBottom="@dimen/rf_space_lg"
+            android:background="@drawable/bg_search_bar"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/rf_space_lg"
+            android:paddingEnd="@dimen/rf_space_lg">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_search"
+                app:tint="@color/rf_primary" />
+
+            <TextView
+                android:id="@+id/tvSearchHint"
+                style="@style/TextAppearance.RF.Body"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/rf_space_md"
+                android:layout_weight="1"
+                android:text="@string/home_search_hint" />
+        </LinearLayout>
+
+        <!-- Categories (horizontal) -->
+        <TextView
+            android:id="@+id/tvCategoriesTitle"
+            style="@style/TextAppearance.RF.SectionTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/rf_screen_padding"
+            android:layout_marginEnd="@dimen/rf_screen_padding"
+            android:layout_marginBottom="10dp"
+            android:text="@string/home_categories" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvCategories"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/rf_screen_padding"
+            android:clipToPadding="false"
+            android:orientation="horizontal"
+            android:overScrollMode="never"
+            android:paddingStart="@dimen/rf_screen_padding"
+            android:paddingEnd="@dimen/rf_space_sm"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:itemCount="6"
+            tools:listitem="@layout/item_category_chip" />
+
+        <!-- Recipe of the Day (hide this whole block when a category is selected) -->
+        <LinearLayout
+            android:id="@+id/layoutRecipeOfTheDay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/rf_screen_padding"
+            android:paddingEnd="@dimen/rf_screen_padding">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/rf_space_sm"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvRecipeOfDayTitle"
+                    style="@style/TextAppearance.RF.SectionTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/home_recipe_of_day" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnRandom"
+                    android:minHeight="48dp"
+                    style="@style/Widget.RF.Button.Text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/action_random"
+                    app:icon="@drawable/ic_shuffle"
+                    app:iconSize="16dp" />
+            </LinearLayout>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardFeaturedRecipe"
+                style="@style/Widget.RF.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/rf_screen_padding"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/rf_featured_image_height">
+
+                        <ImageView
+                            android:id="@+id/imgFeaturedRecipe"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/placeholder_food"
+                            android:contentDescription="@string/cd_recipe_photo"
+                            android:scaleType="centerCrop" />
+
+                        <TextView
+                            android:id="@+id/tvFeaturedBadge"
+                            style="@style/TextAppearance.RF.Overline"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="top|start"
+                            android:layout_margin="10dp"
+                            android:background="@drawable/bg_badge_featured"
+                            android:paddingStart="10dp"
+                            android:paddingTop="4dp"
+                            android:paddingEnd="10dp"
+                            android:paddingBottom="4dp"
+                            android:text="@string/home_featured_badge"
+                            android:textColor="@color/rf_surface" />
+
+                        <ImageButton
+                            android:id="@+id/btnFeaturedFavorite"
+                            style="@style/Widget.RF.IconButton.Round"
+                            android:layout_width="@dimen/rf_icon_button_small"
+                            android:layout_height="@dimen/rf_icon_button_small"
+                            android:layout_gravity="top|end"
+                            android:layout_margin="10dp"
+                            android:contentDescription="@string/cd_favorite"
+                            android:padding="7dp"
+                            android:src="@drawable/selector_favorite_icon"
+                            app:tint="@color/tint_favorite" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="14dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="@dimen/rf_space_sm"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvFeaturedName"
+                                style="@style/TextAppearance.RF.SectionTitle"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:ellipsize="end"
+                                android:maxLines="1"
+                                tools:text="Chicken Handi" />
+
+                            <TextView
+                                android:id="@+id/tvFeaturedMeta"
+                                style="@style/TextAppearance.RF.BodySmall"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:ellipsize="end"
+                                android:maxLines="1"
+                                tools:text="Chicken • Indian" />
+                        </LinearLayout>
+
+                        <FrameLayout
+                            android:layout_width="@dimen/rf_icon_box_size_small"
+                            android:layout_height="@dimen/rf_icon_box_size_small"
+                            android:background="@drawable/bg_icon_box_cream">
+
+                            <ImageView
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                android:layout_gravity="center"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_chevron_right"
+                                app:tint="@color/rf_primary" />
+                        </FrameLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <!-- Discover Recipes (2-column grid) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/rf_screen_padding"
+            android:layout_marginEnd="@dimen/rf_screen_padding"
+            android:layout_marginBottom="@dimen/rf_space_sm"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvDiscoverTitle"
+                style="@style/TextAppearance.RF.SectionTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/home_discover" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnShowAll"
+                android:minHeight="48dp"
+                style="@style/Widget.RF.Button.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/action_show_all"
+                android:visibility="gone"
+                tools:visibility="visible" />
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvRecipes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:nestedScrollingEnabled="false"
+            android:overScrollMode="never"
+            android:paddingStart="@dimen/rf_grid_padding"
+            android:paddingEnd="@dimen/rf_grid_padding"
+            app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+            app:spanCount="2"
+            tools:itemCount="6"
+            tools:listitem="@layout/item_recipe_card" />
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:id="@+id/progressHome"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/rf_space_lg"
+            android:contentDescription="@string/cd_loading"
+            android:indeterminate="true"
+            android:visibility="gone"
+            app:indicatorColor="@color/rf_primary" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

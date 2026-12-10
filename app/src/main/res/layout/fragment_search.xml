@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Header stays fixed; only the results list scrolls. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/rf_cream"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/tvSearchTitle"
+        style="@style/TextAppearance.RF.ScreenTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="@dimen/rf_screen_padding"
+        android:paddingTop="@dimen/rf_space_sm"
+        android:paddingEnd="@dimen/rf_screen_padding"
+        android:paddingBottom="@dimen/rf_space_md"
+        android:text="@string/search_title" />
+
+    <!-- Search input: search icon at start, built-in clear (X) button at end -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilSearch"
+        style="@style/Widget.RF.TextInputLayout.Search"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/rf_screen_padding"
+        android:layout_marginEnd="@dimen/rf_screen_padding"
+        android:layout_marginBottom="@dimen/rf_space_md"
+        app:endIconDrawable="@drawable/ic_close"
+        app:endIconMode="clear_text"
+        app:startIconDrawable="@drawable/ic_search">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etSearch"
+            style="@style/Widget.RF.EditText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/search_hint"
+            android:imeOptions="actionSearch"
+            android:inputType="text" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Category filter chips (first item should be "All") -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvSearchCategories"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/rf_space_lg"
+        android:clipToPadding="false"
+        android:orientation="horizontal"
+        android:overScrollMode="never"
+        android:paddingStart="@dimen/rf_screen_padding"
+        android:paddingEnd="@dimen/rf_space_sm"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:itemCount="6"
+        tools:listitem="@layout/item_category_chip" />
+
+    <!-- Results header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/rf_screen_padding"
+        android:paddingEnd="@dimen/rf_screen_padding"
+        android:paddingBottom="@dimen/rf_space_sm">
+
+        <TextView
+            android:id="@+id/tvSearchResultsTitle"
+            style="@style/TextAppearance.RF.CardTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/rf_space_sm"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="@string/search_results_title" />
+
+        <TextView
+            android:id="@+id/tvResultCount"
+            style="@style/TextAppearance.RF.BodySmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/search_count_placeholder"
+            tools:text="5 recipes" />
+    </LinearLayout>
+
+    <!-- Results / empty state / loading share the remaining space -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvSearchResults"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingStart="@dimen/rf_screen_padding"
+            android:paddingTop="@dimen/rf_space_xs"
+            android:paddingEnd="@dimen/rf_screen_padding"
+            android:paddingBottom="@dimen/rf_space_lg"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:itemCount="5"
+            tools:listitem="@layout/item_recipe_list" />
+
+        <!-- Empty state: set visibility to visible when the API returns no meals -->
+        <LinearLayout
+            android:id="@+id/layoutSearchEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingStart="32dp"
+            android:paddingEnd="32dp"
+            android:visibility="gone"
+            tools:visibility="gone">
+
+            <FrameLayout
+                android:layout_width="@dimen/rf_empty_icon_size"
+                android:layout_height="@dimen/rf_empty_icon_size"
+                android:background="@drawable/bg_circle_white_stroke">
+
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_restaurant"
+                    app:tint="@color/rf_primary" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvSearchEmptyTitle"
+                style="@style/TextAppearance.RF.SectionTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/rf_space_md"
+                android:text="@string/search_empty_title" />
+
+            <TextView
+                android:id="@+id/tvSearchEmptyMessage"
+                style="@style/TextAppearance.RF.BodySmall"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/rf_space_xs"
+                android:gravity="center"
+                android:lineSpacingExtra="2dp"
+                android:text="@string/search_empty_message" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnResetSearch"
+                style="@style/Widget.RF.Button.Outlined"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/rf_space_lg"
+                android:minHeight="40dp"
+                android:text="@string/action_reset_search" />
+        </LinearLayout>
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:id="@+id/progressSearch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:contentDescription="@string/cd_loading"
+            android:indeterminate="true"
+            android:visibility="gone"
+            app:indicatorColor="@color/rf_primary" />
+    </FrameLayout>
+</LinearLayout>

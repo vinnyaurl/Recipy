@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Two-column grid card. Used by Home (Discover Recipes) and Favorites. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardRecipe"
+    style="@style/Widget.RF.Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/rf_grid_item_margin"
+    android:clickable="true"
+    android:focusable="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@+id/imgRecipe"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@drawable/placeholder_food"
+            android:contentDescription="@string/cd_recipe_photo"
+            android:scaleType="centerCrop"
+            app:layout_constraintDimensionRatio="4:3"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageButton
+            android:id="@+id/btnFavorite"
+            style="@style/Widget.RF.IconButton.Round"
+            android:layout_width="@dimen/rf_icon_button_small"
+            android:layout_height="@dimen/rf_icon_button_small"
+            android:layout_marginTop="@dimen/rf_space_sm"
+            android:layout_marginEnd="@dimen/rf_space_sm"
+            android:contentDescription="@string/cd_favorite"
+            android:padding="7dp"
+            android:src="@drawable/selector_favorite_icon"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/tint_favorite" />
+
+        <TextView
+            android:id="@+id/tvRecipeName"
+            style="@style/TextAppearance.RF.CardTitleSmall"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/rf_space_md"
+            android:layout_marginTop="@dimen/rf_space_md"
+            android:layout_marginEnd="@dimen/rf_space_md"
+            android:ellipsize="end"
+            android:lineSpacingMultiplier="1.1"
+            android:maxLines="2"
+            android:minLines="2"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/imgRecipe"
+            tools:text="Spicy Arrabiata Penne" />
+
+        <TextView
+            android:id="@+id/tvRecipeMeta"
+            style="@style/TextAppearance.RF.Caption"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/rf_space_md"
+            android:layout_marginTop="6dp"
+            android:layout_marginEnd="@dimen/rf_space_md"
+            android:layout_marginBottom="@dimen/rf_space_md"
+            android:ellipsize="end"
+            android:maxLines="1"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvRecipeName"
+            tools:text="Vegetarian • Italian" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

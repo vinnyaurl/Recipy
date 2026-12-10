@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Horizontal result row for Search Results. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardRecipeList"
+    style="@style/Widget.RF.Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="6dp"
+    android:layout_marginBottom="6dp"
+    android:clickable="true"
+    android:focusable="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="10dp">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/imgRecipeThumb"
+            android:layout_width="@dimen/rf_thumb_size"
+            android:layout_height="@dimen/rf_thumb_size"
+            android:background="@drawable/placeholder_food"
+            android:contentDescription="@string/cd_recipe_photo"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.RF.Thumb" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/rf_space_md"
+            android:layout_marginEnd="@dimen/rf_space_sm"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvRecipeName"
+                style="@style/TextAppearance.RF.CardTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="2"
+                tools:text="Spicy Arrabiata Penne" />
+
+            <TextView
+                android:id="@+id/tvRecipeMeta"
+                style="@style/TextAppearance.RF.BodySmall"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                tools:text="Vegetarian • Italian" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btnFavorite"
+            android:layout_width="@dimen/rf_icon_button_medium"
+            android:layout_height="@dimen/rf_icon_button_medium"
+            android:background="@drawable/bg_circle_cream"
+            android:contentDescription="@string/cd_favorite"
+            android:padding="8dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/selector_favorite_icon"
+            app:tint="@color/tint_favorite" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One ingredient + measurement row. Lives inside a white card in the detail screen.
+     Hide viewIngredientDivider on the last row from the adapter. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/rf_space_sm"
+        android:paddingTop="2dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="2dp">
+
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/cbIngredient"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="48dp"
+            android:minHeight="48dp" />
+
+        <TextView
+            android:id="@+id/tvIngredientName"
+            style="@style/TextAppearance.RF.Label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/rf_space_sm"
+            android:layout_weight="1"
+            android:textStyle="normal"
+            tools:text="Penne Rigate" />
+
+        <TextView
+            android:id="@+id/tvIngredientMeasure"
+            style="@style/TextAppearance.RF.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxWidth="140dp"
+            android:gravity="end"
+            android:textColor="@color/rf_text_secondary"
+            tools:text="1 pound" />
+    </LinearLayout>
+
+    <View
+        android:id="@+id/viewIngredientDivider"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/rf_stroke"
+        android:background="@color/rf_divider" />
+</LinearLayout>

@@ -1,3 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Recipy</string>
+    <string name="app_name">Recipe Finder</string>
+    <string name="brand_recipe">Recipe</string>
+    <string name="brand_finder">Finder</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_favorites">Favorites</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_logo">Recipe Finder logo</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_favorite">Add or remove from favorites</string>
+    <string name="cd_recipe_photo">Recipe photo</string>
+    <string name="cd_food_hero">Food photo</string>
+    <string name="cd_open_profile">Open profile</string>
+    <string name="cd_loading">Loading</string>
+    <string name="cd_decorative">Decorative icon</string>
+
+    <!-- Shared -->
+    <string name="label_email">Email</string>
+    <string name="hint_email">you@example.com</string>
+    <string name="label_password">Password</string>
+
+    <!-- Login -->
+    <string name="login_tagline">Cook homemade meals with ease</string>
+    <string name="login_title">Welcome Back!</string>
+    <string name="login_subtitle">Find your next favorite meal.</string>
+    <string name="login_error_placeholder">Please enter a valid email address.</string>
+    <string name="hint_password_login">Enter your password</string>
+    <string name="action_login">Login</string>
+    <string name="login_no_account">Don\'t have an account?</string>
+    <string name="action_sign_up">Sign Up</string>
+
+    <!-- Register -->
+    <string name="register_title">Create Account</string>
+    <string name="register_subtitle">Start saving and exploring daily recipes.</string>
+    <string name="register_error_placeholder">Password and Confirm Password do not match.</string>
+    <string name="label_full_name">Full Name</string>
+    <string name="hint_full_name">Enter your full name</string>
+    <string name="hint_password_create">Create a password</string>
+    <string name="label_confirm_password">Confirm Password</string>
+    <string name="hint_confirm_password">Repeat your password</string>
+    <string name="action_create_account">Create Account</string>
+    <string name="register_have_account">Already have an account?</string>
+
+    <!-- Home -->
+    <string name="home_greeting_default">Hello, there</string>
+    <string name="home_headline">What would you like\nto cook today?</string>
+    <string name="home_search_hint">Search recipes...</string>
+    <string name="home_categories">Categories</string>
+    <string name="home_recipe_of_day">Recipe of the Day</string>
+    <string name="action_random">Random</string>
+    <string name="home_featured_badge">Featured Pick</string>
+    <string name="home_discover">Discover Recipes</string>
+    <string name="action_show_all">Show All</string>
+
+    <!-- Search -->
+    <string name="search_title">Search Recipes</string>
+    <string name="search_hint">Try \'Arrabiata\', \'Chicken\', \'Beef\'...</string>
+    <string name="search_results_title">Search Results</string>
+    <string name="search_count_placeholder">0 recipes</string>
+    <string name="search_empty_title">No recipes found</string>
+    <string name="search_empty_message">Try another keyword such as Chicken, Pasta, or Beef.</string>
+    <string name="action_reset_search">Reset Search</string>
+
+    <!-- Detail -->
+    <string name="detail_ingredients">Ingredients</string>
+    <string name="detail_instructions">Instructions</string>
+    <string name="action_watch_youtube">Watch on YouTube</string>
+
+    <!-- Favorites -->
+    <string name="favorites_title">My Favorites</string>
+    <string name="favorites_subtitle">Your saved recipes in one place</string>
+    <string name="favorites_empty_title">No favorites yet</string>
+    <string name="favorites_empty_message">Save recipes you love and find them here.</string>
+    <string name="action_explore_recipes">Explore Recipes</string>
+
+    <!-- Profile -->
+    <string name="profile_title">My Profile</string>
+    <string name="profile_subtitle">Account info &amp; application details</string>
+    <string name="profile_role_badge">Home Cook</string>
+    <string name="profile_saved_title">Saved Favorite Recipes</string>
+    <string name="profile_saved_subtitle">Stored locally on your Android device</string>
+    <string name="profile_about_title">About Recipe Finder</string>
+    <string name="profile_about_version">Version 1.0.0 • Android (Java &amp; XML)</string>
+    <string name="profile_about_body">Recipe Finder helps students and everyday home cooks discover meal inspiration, browse ingredients with clear measurements, follow step-by-step instructions, and bookmark favorite dishes.</string>
+    <string name="profile_api_title">TheMealDB API</string>
+    <string name="profile_api_subtitle">Open Crowd-Sourced Recipe Database</string>
+    <string name="profile_api_tag">REST JSON</string>
+    <string name="profile_api_body">All meal photos, categories, regional cuisines, ingredients, and cooking steps are fetched from themealdb.com public API endpoints.</string>
+    <string name="action_logout">Log Out</string>
 </resources>

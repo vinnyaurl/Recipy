@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One numbered cooking step. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardInstruction"
+    style="@style/Widget.RF.Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/rf_space_md">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="14dp">
+
+        <TextView
+            android:id="@+id/tvStepNumber"
+            style="@style/TextAppearance.RF.Label"
+            android:layout_width="@dimen/rf_step_badge_size"
+            android:layout_height="@dimen/rf_step_badge_size"
+            android:background="@drawable/bg_step_number"
+            android:gravity="center"
+            android:textColor="@color/rf_surface"
+            tools:text="1" />
+
+        <TextView
+            android:id="@+id/tvStepText"
+            style="@style/TextAppearance.RF"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/rf_space_md"
+            android:layout_weight="1"
+            android:lineSpacingExtra="3dp"
+            android:textSize="13sp"
+            tools:text="Bring a large pot of water to a boil. Add kosher salt to the boiling water, then add the pasta." />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

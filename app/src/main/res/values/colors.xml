@@ -1,5 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- Brand palette -->
+    <color name="rf_primary">#F28C28</color>
+    <color name="rf_primary_deep">#E76F3C</color>
+    <color name="rf_cream">#FFF9F1</color>
+    <color name="rf_surface">#FFFFFF</color>
+    <color name="rf_text_dark">#292929</color>
+    <color name="rf_text_secondary">#777777</color>
+    <color name="rf_sage">#718B65</color>
+    <color name="rf_divider">#EFE8DF</color>
+
+    <!-- Tints (alpha variants of the palette) -->
+    <color name="rf_primary_soft">#26F28C28</color>       <!-- 15% primary -->
+    <color name="rf_primary_soft_border">#4DF28C28</color> <!-- 30% primary -->
+    <color name="rf_primary_mid">#80F28C28</color>        <!-- 50% primary (placeholder icon) -->
+    <color name="rf_deep_soft">#1AE76F3C</color>          <!-- 10% deep orange -->
+    <color name="rf_sage_soft">#26718B65</color>          <!-- 15% sage -->
+    <color name="rf_white_95">#F2FFFFFF</color>
+
+    <!-- Error / validation -->
+    <color name="rf_error">#DC2626</color>
+    <color name="rf_error_text">#B91C1C</color>
+    <color name="rf_error_bg">#FEF2F2</color>
+    <color name="rf_error_border">#FECACA</color>
+
+    <!-- Image overlays -->
+    <color name="rf_scrim_top">#40000000</color>
+    <color name="rf_scrim_bottom">#80000000</color>
+    <color name="rf_scrim_caption">#73000000</color>
 </resources>

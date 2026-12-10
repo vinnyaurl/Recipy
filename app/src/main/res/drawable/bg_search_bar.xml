@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/rf_surface" />
+    <corners android:radius="@dimen/rf_radius_search" />
+    <stroke
+        android:width="@dimen/rf_stroke"
+        android:color="@color/rf_divider" />
+</shape>

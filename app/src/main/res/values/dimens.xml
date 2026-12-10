@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Spacing scale -->
+    <dimen name="rf_space_xs">4dp</dimen>
+    <dimen name="rf_space_sm">8dp</dimen>
+    <dimen name="rf_space_md">12dp</dimen>
+    <dimen name="rf_space_lg">16dp</dimen>
+    <dimen name="rf_space_xl">24dp</dimen>
+
+    <!-- Screen padding -->
+    <dimen name="rf_screen_padding">20dp</dimen>
+    <dimen name="rf_screen_padding_auth">24dp</dimen>
+    <!-- Grid: RecyclerView padding + 6dp item margin = 20dp edge, 12dp gutter -->
+    <dimen name="rf_grid_padding">14dp</dimen>
+    <dimen name="rf_grid_item_margin">6dp</dimen>
+
+    <!-- Corner radii -->
+    <dimen name="rf_radius_card">16dp</dimen>
+    <dimen name="rf_radius_field">12dp</dimen>
+    <dimen name="rf_radius_search">16dp</dimen>
+    <dimen name="rf_radius_button">12dp</dimen>
+    <dimen name="rf_radius_sheet">24dp</dimen>
+
+    <!-- Strokes / elevation -->
+    <dimen name="rf_stroke">1dp</dimen>
+    <dimen name="rf_card_elevation">1dp</dimen>
+
+    <!-- Component sizes -->
+    <dimen name="rf_button_height">48dp</dimen>
+    <dimen name="rf_field_height">48dp</dimen>
+    <dimen name="rf_bottom_nav_height">64dp</dimen>
+    <dimen name="rf_logo_size">48dp</dimen>
+    <dimen name="rf_logo_size_small">28dp</dimen>
+    <dimen name="rf_login_hero_height">128dp</dimen>
+    <dimen name="rf_featured_image_height">160dp</dimen>
+    <dimen name="rf_detail_hero_height">256dp</dimen>
+    <dimen name="rf_detail_sheet_overlap">24dp</dimen>
+    <dimen name="rf_thumb_size">64dp</dimen>
+    <dimen name="rf_avatar_size">56dp</dimen>
+    <dimen name="rf_icon_box_size">36dp</dimen>
+    <dimen name="rf_icon_box_size_small">32dp</dimen>
+    <dimen name="rf_empty_icon_size">64dp</dimen>
+    <dimen name="rf_step_badge_size">24dp</dimen>
+    <dimen name="rf_icon_button_small">48dp</dimen>
+    <dimen name="rf_icon_button_medium">48dp</dimen>
+    <dimen name="rf_icon_button_large">48dp</dimen>
+    <dimen name="rf_chip_height">36dp</dimen>
+
+    <!-- Text sizes -->
+    <dimen name="rf_text_display">24sp</dimen>
+    <dimen name="rf_text_headline">22sp</dimen>
+    <dimen name="rf_text_screen_title">20sp</dimen>
+    <dimen name="rf_text_section">16sp</dimen>
+    <dimen name="rf_text_body">14sp</dimen>
+    <dimen name="rf_text_body_small">12sp</dimen>
+    <dimen name="rf_text_caption">11sp</dimen>
+    <dimen name="rf_text_overline">10sp</dimen>
+</resources>

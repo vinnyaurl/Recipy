@@ -5,6 +5,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:padding="16dp"
+    android:paddingTop="48dp"
     android:background="@color/rf_cream"
     android:orientation="vertical">
 
@@ -45,7 +47,7 @@
     <!-- Category filter chips (first item should be "All") -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvSearchCategories"
-        android:layout_width="match_parent"
+        android:layout_width="359dp"
         android:layout_height="wrap_content"
         android:layout_marginBottom="@dimen/rf_space_lg"
         android:clipToPadding="false"

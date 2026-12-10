@@ -93,4 +93,6 @@
     <string name="profile_api_tag">REST JSON</string>
     <string name="profile_api_body">All meal photos, categories, regional cuisines, ingredients, and cooking steps are fetched from themealdb.com public API endpoints.</string>
     <string name="action_logout">Log Out</string>
+
+    <string name="recipe_meta_fallback">Homemade</string>
 </resources>

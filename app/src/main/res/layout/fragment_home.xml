@@ -309,6 +309,17 @@
             tools:itemCount="6"
             tools:listitem="@layout/item_recipe_card" />
 
+        <TextView
+            android:id="@+id/tvHomeMessage"
+            style="@style/TextAppearance.RF.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:lineSpacingExtra="3dp"
+            android:padding="@dimen/rf_screen_padding"
+            android:visibility="gone" />
+
         <com.google.android.material.progressindicator.CircularProgressIndicator
             android:id="@+id/progressHome"
             android:layout_width="wrap_content"

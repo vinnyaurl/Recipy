@@ -1,24 +1,130 @@
 package com.example.recipy;
 
+import android.content.Intent;
 import android.os.Bundle;
 
-import androidx.activity.EdgeToEdge;
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+import androidx.core.content.ContextCompat;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
+
+import com.example.recipy.database.DatabaseHelper;
+import com.example.recipy.database.SessionManager;
+import com.google.android.material.badge.BadgeDrawable;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class MainActivity extends AppCompatActivity {
+
+    private static final String TAG_HOME = "tab_home";
+    private static final String TAG_SEARCH = "tab_search";
+    private static final String TAG_FAVORITES = "tab_favorites";
+    private static final String TAG_PROFILE = "tab_profile";
+    private static final String[] ALL_TAGS = {TAG_HOME, TAG_SEARCH, TAG_FAVORITES, TAG_PROFILE};
+
+    private BottomNavigationView bottomNavigation;
+    private SessionManager session;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
+
+        session = new SessionManager(this);
+        if (!session.isLoggedIn()) {
+            Intent intent = new Intent(this, LoginActivity.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+            return;
+        }
+
         setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+        bottomNavigation = findViewById(R.id.bottomNavigation);
+
+        if (savedInstanceState == null) {
+            Fragment home = new HomeFragment();
+            Fragment search = new SearchFragment();
+            Fragment favorites = new FavoritesFragment();
+            Fragment profile = new ProfileFragment();
+
+            getSupportFragmentManager().beginTransaction()
+                    .setReorderingAllowed(true)
+                    .add(R.id.fragmentContainer, home, TAG_HOME)
+                    .add(R.id.fragmentContainer, search, TAG_SEARCH)
+                    .add(R.id.fragmentContainer, favorites, TAG_FAVORITES)
+                    .add(R.id.fragmentContainer, profile, TAG_PROFILE)
+                    .hide(search)
+                    .hide(favorites)
+                    .hide(profile)
+                    .commit();
+        }
+
+        bottomNavigation.setOnItemSelectedListener(item -> {
+            showTab(item.getItemId());
+            return true;
         });
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (bottomNavigation.getSelectedItemId() != R.id.nav_home) {
+                    bottomNavigation.setSelectedItemId(R.id.nav_home);
+                } else {
+                    setEnabled(false);
+                    getOnBackPressedDispatcher().onBackPressed();
+                }
+            }
+        });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (bottomNavigation != null) {
+            refreshFavoritesBadge();
+        }
+    }
+
+    public void navigateTo(int menuItemId) {
+        bottomNavigation.setSelectedItemId(menuItemId);
+    }
+
+    public void refreshFavoritesBadge() {
+        int count = DatabaseHelper.getInstance(this).getFavoriteCount(session.getEmail());
+        if (count <= 0) {
+            bottomNavigation.removeBadge(R.id.nav_favorites);
+            return;
+        }
+        BadgeDrawable badge = bottomNavigation.getOrCreateBadge(R.id.nav_favorites);
+        badge.setBackgroundColor(ContextCompat.getColor(this, R.color.rf_primary_deep));
+        badge.setBadgeTextColor(ContextCompat.getColor(this, R.color.rf_surface));
+        badge.setNumber(count);
+    }
+
+    private void showTab(int menuItemId) {
+        String targetTag = tagFor(menuItemId);
+        FragmentManager manager = getSupportFragmentManager();
+        FragmentTransaction transaction = manager.beginTransaction().setReorderingAllowed(true);
+
+        for (String tag : ALL_TAGS) {
+            Fragment fragment = manager.findFragmentByTag(tag);
+            if (fragment == null) {
+                continue;
+            }
+            if (tag.equals(targetTag)) {
+                transaction.show(fragment);
+            } else {
+                transaction.hide(fragment);
+            }
+        }
+        transaction.commit();
+    }
+
+    private String tagFor(int menuItemId) {
+        if (menuItemId == R.id.nav_search) return TAG_SEARCH;
+        if (menuItemId == R.id.nav_favorites) return TAG_FAVORITES;
+        if (menuItemId == R.id.nav_profile) return TAG_PROFILE;
+        return TAG_HOME;
     }
 }

@@ -95,4 +95,22 @@
     <string name="action_logout">Log Out</string>
 
     <string name="recipe_meta_fallback">Homemade</string>
+
+
+    <string name="error_email_empty">Please enter your email address.</string>
+    <string name="error_email_invalid">Please enter a valid email address.</string>
+    <string name="error_password_empty">Please enter your password.</string>
+    <string name="error_account_not_found">No account found with this email. Please register first.</string>
+    <string name="error_wrong_password">Incorrect password. Please try again.</string>
+    <string name="error_name_empty">Please enter your full name.</string>
+    <string name="error_confirm_empty">Please confirm your password.</string>
+    <string name="error_password_mismatch">Password and Confirm Password do not match.</string>
+    <string name="error_email_taken">This email is already registered. Please login instead.</string>
+    <string name="error_register_failed">Registration failed. Please try again.</string>
+    <string name="toast_account_created">Account created! Please login.</string>
+
+    <string name="home_greeting">Hello, %1$s</string>
+    <string name="home_category_title">%1$s Recipes</string>
+    <string name="home_empty">No recipes found in this category.</string>
+    <string name="message_tap_retry">Tap to try again.</string>
 </resources>

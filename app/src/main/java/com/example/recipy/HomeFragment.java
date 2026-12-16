@@ -23,11 +23,26 @@ import com.example.recipy.network.ApiService;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.progressindicator.CircularProgressIndicator;
 
+import java.util.Calendar;
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 
 public class HomeFragment extends Fragment {
+
+    private static class MealSlot {
+        final int titleRes;
+        final int messageRes;
+        final int iconRes;
+        final String category;
+
+        MealSlot(int titleRes, int messageRes, int iconRes, String category) {
+            this.titleRes = titleRes;
+            this.messageRes = messageRes;
+            this.iconRes = iconRes;
+            this.category = category;
+        }
+    }
 
     private ApiService api;
     private DatabaseHelper db;
@@ -36,6 +51,10 @@ public class HomeFragment extends Fragment {
     private RecipeAdapter recipeAdapter;
     private CategoryAdapter categoryAdapter;
 
+    private RecyclerView rvCategories;
+    private ImageView imgBannerIcon;
+    private TextView tvBannerTitle;
+    private TextView tvBannerMessage;
     private TextView tvDiscoverTitle;
     private TextView tvFeaturedName;
     private TextView tvFeaturedMeta;
@@ -47,6 +66,7 @@ public class HomeFragment extends Fragment {
     private View layoutRecipeOfTheDay;
     private CircularProgressIndicator progressHome;
 
+    private MealSlot currentSlot;
     private Recipe featuredRecipe;
     private boolean featuredAvailable = true;
     private boolean featuredLoading = false;
@@ -65,12 +85,13 @@ public class HomeFragment extends Fragment {
         session = new SessionManager(requireContext());
 
         TextView tvGreeting = view.findViewById(R.id.tvGreeting);
-        ImageButton btnProfileShortcut = view.findViewById(R.id.btnProfileShortcut);
-        View layoutSearchBar = view.findViewById(R.id.layoutSearchBar);
         View cardFeaturedRecipe = view.findViewById(R.id.cardFeaturedRecipe);
-        RecyclerView rvCategories = view.findViewById(R.id.rvCategories);
         RecyclerView rvRecipes = view.findViewById(R.id.rvRecipes);
 
+        rvCategories = view.findViewById(R.id.rvCategories);
+        imgBannerIcon = view.findViewById(R.id.imgBannerIcon);
+        tvBannerTitle = view.findViewById(R.id.tvBannerTitle);
+        tvBannerMessage = view.findViewById(R.id.tvBannerMessage);
         tvDiscoverTitle = view.findViewById(R.id.tvDiscoverTitle);
         tvFeaturedName = view.findViewById(R.id.tvFeaturedName);
         tvFeaturedMeta = view.findViewById(R.id.tvFeaturedMeta);
@@ -109,12 +130,7 @@ public class HomeFragment extends Fragment {
         categoryAdapter = new CategoryAdapter(this::onCategorySelected);
         rvCategories.setAdapter(categoryAdapter);
 
-        btnProfileShortcut.setOnClickListener(v -> navigateTo(R.id.nav_profile));
-        layoutSearchBar.setOnClickListener(v -> {
-            if (getActivity() instanceof MainActivity) {
-                ((MainActivity) getActivity()).openSearchWithKeyboard();
-            }
-        });
+        view.findViewById(R.id.btnBannerAction).setOnClickListener(v -> onBannerAction());
         btnRandom.setOnClickListener(v -> loadFeatured());
         btnShowAll.setOnClickListener(v -> {
             categoryAdapter.selectAll();
@@ -127,6 +143,7 @@ public class HomeFragment extends Fragment {
         });
         btnFeaturedFavorite.setOnClickListener(v -> toggleFeaturedFavorite());
 
+        bindBanner();
         loadCategories();
         loadFeatured();
         loadRecipes();
@@ -136,6 +153,7 @@ public class HomeFragment extends Fragment {
     public void onResume() {
         super.onResume();
         if (isUiAlive()) {
+            bindBanner();
             refreshFavoriteState();
             if (featuredRecipe == null && !featuredLoading) {
                 loadFeatured();
@@ -147,6 +165,7 @@ public class HomeFragment extends Fragment {
     public void onHiddenChanged(boolean hidden) {
         super.onHiddenChanged(hidden);
         if (!hidden && isUiAlive()) {
+            bindBanner();
             refreshFavoriteState();
         }
     }
@@ -155,16 +174,59 @@ public class HomeFragment extends Fragment {
         return isAdded() && getView() != null;
     }
 
-    private void navigateTo(int menuItemId) {
-        if (getActivity() instanceof MainActivity) {
-            ((MainActivity) getActivity()).navigateTo(menuItemId);
-        }
-    }
-
     private void notifyFavoritesChanged() {
         if (getActivity() instanceof MainActivity) {
             ((MainActivity) getActivity()).refreshFavoritesBadge();
         }
+    }
+
+    private MealSlot slotForHour(int hour) {
+        if (hour >= 5 && hour < 11) {
+            return new MealSlot(R.string.banner_morning_title, R.string.banner_morning_message,
+                    R.drawable.ic_sun, "Breakfast");
+        }
+        if (hour >= 11 && hour < 15) {
+            return new MealSlot(R.string.banner_midday_title, R.string.banner_midday_message,
+                    R.drawable.ic_restaurant, "Chicken");
+        }
+        if (hour >= 15 && hour < 18) {
+            return new MealSlot(R.string.banner_afternoon_title, R.string.banner_afternoon_message,
+                    R.drawable.ic_sparkle, "Starter");
+        }
+        if (hour >= 18 && hour < 21) {
+            return new MealSlot(R.string.banner_evening_title, R.string.banner_evening_message,
+                    R.drawable.ic_restaurant, "Pasta");
+        }
+        return new MealSlot(R.string.banner_night_title, R.string.banner_night_message,
+                R.drawable.ic_moon, "Dessert");
+    }
+
+    private void bindBanner() {
+        if (tvBannerTitle == null) return;
+        int hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
+        currentSlot = slotForHour(hour);
+        tvBannerTitle.setText(currentSlot.titleRes);
+        tvBannerMessage.setText(currentSlot.messageRes);
+        imgBannerIcon.setImageResource(currentSlot.iconRes);
+    }
+
+    private void onBannerAction() {
+        if (currentSlot == null) return;
+
+        if (categoryAdapter.getItemCount() <= 1) {
+            Toast.makeText(requireContext(), R.string.banner_categories_loading, Toast.LENGTH_SHORT).show();
+            loadCategories();
+            return;
+        }
+
+        Category selected = categoryAdapter.selectByName(currentSlot.category);
+        if (selected == null) {
+            Toast.makeText(requireContext(), R.string.banner_category_unavailable, Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        onCategorySelected(selected);
+        rvCategories.smoothScrollToPosition(categoryAdapter.getSelectedPosition());
     }
 
     private void loadCategories() {

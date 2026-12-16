@@ -68,36 +68,70 @@
 
         <!-- Search bar (tap opens the Search tab) -->
         <LinearLayout
-            android:id="@+id/layoutSearchBar"
+            android:id="@+id/layoutTimeBanner"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/rf_field_height"
+            android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/rf_screen_padding"
             android:layout_marginEnd="@dimen/rf_screen_padding"
             android:layout_marginBottom="@dimen/rf_space_lg"
-            android:background="@drawable/bg_search_bar"
-            android:clickable="true"
-            android:focusable="true"
-            android:foreground="?attr/selectableItemBackground"
+            android:background="@drawable/bg_banner"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingStart="@dimen/rf_space_lg"
-            android:paddingEnd="@dimen/rf_space_lg">
+            android:padding="14dp">
 
-            <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:importantForAccessibility="no"
-                android:src="@drawable/ic_search"
-                app:tint="@color/rf_primary" />
+            <FrameLayout
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_circle_white">
 
-            <TextView
-                android:id="@+id/tvSearchHint"
-                style="@style/TextAppearance.RF.Body"
+                <ImageView
+                    android:id="@+id/imgBannerIcon"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_sun"
+                    app:tint="@color/rf_primary_deep" />
+            </FrameLayout>
+
+            <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/rf_space_md"
+                android:layout_marginEnd="@dimen/rf_space_sm"
                 android:layout_weight="1"
-                android:text="@string/home_search_hint" />
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvBannerTitle"
+                    style="@style/TextAppearance.RF.CardTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    tools:text="Good morning" />
+
+                <TextView
+                    android:id="@+id/tvBannerMessage"
+                    style="@style/TextAppearance.RF.BodySmall"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    tools:text="Start your day with a hearty breakfast." />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnBannerAction"
+                style="@style/Widget.RF.Button.Primary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="36dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="@string/banner_action"
+                android:textSize="@dimen/rf_text_body_small" />
         </LinearLayout>
 
         <!-- Categories (horizontal) -->

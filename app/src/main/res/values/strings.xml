@@ -132,4 +132,8 @@
         <item quantity="one">%d item</item>
         <item quantity="other">%d items</item>
     </plurals>
+
+    <string name="logout_confirm_title">Log out?</string>
+    <string name="logout_confirm_message">You can log back in anytime. Your saved favorites will stay on this device.</string>
+    <string name="action_cancel">Cancel</string>
 </resources>

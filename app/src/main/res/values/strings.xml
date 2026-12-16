@@ -113,4 +113,14 @@
     <string name="home_category_title">%1$s Recipes</string>
     <string name="home_empty">No recipes found in this category.</string>
     <string name="message_tap_retry">Tap to try again.</string>
+
+    <string name="search_title_browse">Suggested Recipes</string>
+    <string name="search_category_title">%1$s Recipes</string>
+    <string name="search_error_title">Couldn\'t load recipes</string>
+    <string name="action_try_again">Try Again</string>
+
+    <plurals name="recipe_count">
+        <item quantity="one">%d recipe</item>
+        <item quantity="other">%d recipes</item>
+    </plurals>
 </resources>

@@ -89,6 +89,13 @@ public class MainActivity extends AppCompatActivity {
     public void navigateTo(int menuItemId) {
         bottomNavigation.setSelectedItemId(menuItemId);
     }
+    public void openSearchWithKeyboard() {
+        navigateTo(R.id.nav_search);
+        Fragment fragment = getSupportFragmentManager().findFragmentByTag(TAG_SEARCH);
+        if (fragment instanceof SearchFragment) {
+            ((SearchFragment) fragment).focusSearchInput();
+        }
+    }
 
     public void refreshFavoritesBadge() {
         int count = DatabaseHelper.getInstance(this).getFavoriteCount(session.getEmail());

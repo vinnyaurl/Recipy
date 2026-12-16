@@ -110,7 +110,11 @@ public class HomeFragment extends Fragment {
         rvCategories.setAdapter(categoryAdapter);
 
         btnProfileShortcut.setOnClickListener(v -> navigateTo(R.id.nav_profile));
-        layoutSearchBar.setOnClickListener(v -> navigateTo(R.id.nav_search));
+        layoutSearchBar.setOnClickListener(v -> {
+            if (getActivity() instanceof MainActivity) {
+                ((MainActivity) getActivity()).openSearchWithKeyboard();
+            }
+        });
         btnRandom.setOnClickListener(v -> loadFeatured());
         btnShowAll.setOnClickListener(v -> {
             categoryAdapter.selectAll();

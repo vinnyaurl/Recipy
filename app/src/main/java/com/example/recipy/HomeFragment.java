@@ -105,9 +105,9 @@ public class HomeFragment extends Fragment {
 
         String name = session.getName();
         if (name.isEmpty()) {
-            tvGreeting.setText(R.string.home_greeting_default);
+            tvGreeting.setText("Chef");
         } else {
-            tvGreeting.setText(getString(R.string.home_greeting, name));
+            tvGreeting.setText(" " + name + "!");
         }
 
         recipeAdapter = new RecipeAdapter(RecipeAdapter.Layout.GRID, new RecipeAdapter.Listener() {

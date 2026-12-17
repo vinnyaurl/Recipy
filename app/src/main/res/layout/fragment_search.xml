@@ -1,14 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Header stays fixed; only the results list scrolls. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="16dp"
-    android:paddingTop="48dp"
     android:background="@color/rf_cream"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:paddingTop="24dp">
 
     <TextView
         android:id="@+id/tvSearchTitle"
@@ -16,12 +14,12 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingStart="@dimen/rf_screen_padding"
-        android:paddingTop="@dimen/rf_space_sm"
+        android:paddingTop="8dp"
+        android:textSize="24sp"
         android:paddingEnd="@dimen/rf_screen_padding"
-        android:paddingBottom="@dimen/rf_space_md"
+        android:paddingBottom="16dp"
         android:text="@string/search_title" />
 
-    <!-- Search input: search icon at start, built-in clear (X) button at end -->
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/tilSearch"
         style="@style/Widget.RF.TextInputLayout.Search"
@@ -29,7 +27,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/rf_screen_padding"
         android:layout_marginEnd="@dimen/rf_screen_padding"
-        android:layout_marginBottom="@dimen/rf_space_md"
+        android:layout_marginBottom="16dp"
         app:endIconDrawable="@drawable/ic_close"
         app:endIconMode="clear_text"
         app:startIconDrawable="@drawable/ic_search">
@@ -44,22 +42,20 @@
             android:inputType="text" />
     </com.google.android.material.textfield.TextInputLayout>
 
-    <!-- Category filter chips (first item should be "All") -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvSearchCategories"
-        android:layout_width="359dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/rf_space_lg"
+        android:layout_marginBottom="24dp"
         android:clipToPadding="false"
         android:orientation="horizontal"
         android:overScrollMode="never"
         android:paddingStart="@dimen/rf_screen_padding"
-        android:paddingEnd="@dimen/rf_space_sm"
+        android:paddingEnd="@dimen/rf_screen_padding"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         tools:itemCount="6"
         tools:listitem="@layout/item_category_chip" />
 
-    <!-- Results header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -67,14 +63,14 @@
         android:orientation="horizontal"
         android:paddingStart="@dimen/rf_screen_padding"
         android:paddingEnd="@dimen/rf_screen_padding"
-        android:paddingBottom="@dimen/rf_space_sm">
+        android:paddingBottom="12dp">
 
         <TextView
             android:id="@+id/tvSearchResultsTitle"
             style="@style/TextAppearance.RF.CardTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/rf_space_sm"
+            android:layout_marginEnd="8dp"
             android:layout_weight="1"
             android:ellipsize="end"
             android:maxLines="1"
@@ -89,7 +85,6 @@
             tools:text="5 recipes" />
     </LinearLayout>
 
-    <!-- Results / empty state / loading share the remaining space -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -101,14 +96,13 @@
             android:layout_height="match_parent"
             android:clipToPadding="false"
             android:paddingStart="@dimen/rf_screen_padding"
-            android:paddingTop="@dimen/rf_space_xs"
+            android:paddingTop="4dp"
             android:paddingEnd="@dimen/rf_screen_padding"
-            android:paddingBottom="@dimen/rf_space_lg"
+            android:paddingBottom="24dp"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             tools:itemCount="5"
             tools:listitem="@layout/item_recipe_list" />
 
-        <!-- Empty state: set visibility to visible when the API returns no meals -->
         <LinearLayout
             android:id="@+id/layoutSearchEmpty"
             android:layout_width="match_parent"
@@ -139,7 +133,7 @@
                 style="@style/TextAppearance.RF.SectionTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/rf_space_md"
+                android:layout_marginTop="16dp"
                 android:text="@string/search_empty_title" />
 
             <TextView
@@ -147,7 +141,7 @@
                 style="@style/TextAppearance.RF.BodySmall"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/rf_space_xs"
+                android:layout_marginTop="4dp"
                 android:gravity="center"
                 android:lineSpacingExtra="2dp"
                 android:text="@string/search_empty_message" />
@@ -157,8 +151,8 @@
                 style="@style/Widget.RF.Button.Outlined"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/rf_space_lg"
-                android:minHeight="40dp"
+                android:layout_marginTop="24dp"
+                android:minHeight="48dp"
                 android:text="@string/action_reset_search" />
         </LinearLayout>
 

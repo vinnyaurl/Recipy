@@ -48,7 +48,6 @@ public class RegisterActivity extends AppCompatActivity {
         layoutError = findViewById(R.id.layoutRegisterError);
         tvError = findViewById(R.id.tvRegisterError);
         MaterialButton btnRegister = findViewById(R.id.btnRegister);
-        ImageButton btnBack = findViewById(R.id.btnBack);
         TextView tvGoToLogin = findViewById(R.id.tvGoToLogin);
 
         SimpleTextWatcher clearErrorWatcher = new SimpleTextWatcher() {
@@ -71,7 +70,6 @@ public class RegisterActivity extends AppCompatActivity {
         });
 
         btnRegister.setOnClickListener(v -> attemptRegister());
-        btnBack.setOnClickListener(v -> finish());
         tvGoToLogin.setOnClickListener(v -> finish());
     }
 

@@ -20,6 +20,7 @@ import com.example.recipy.database.SessionManager;
 import com.example.recipy.util.SimpleTextWatcher;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
+import com.example.recipy.util.InsetsHelper;
 
 public class LoginActivity extends AppCompatActivity {
 
@@ -49,6 +50,7 @@ public class LoginActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        InsetsHelper.enableEdgeToEdge(this);
 
         session = new SessionManager(this);
         if (session.isLoggedIn()) {
@@ -57,6 +59,7 @@ public class LoginActivity extends AppCompatActivity {
         }
 
         setContentView(R.layout.activity_login);
+        InsetsHelper.applyPadding(findViewById(R.id.scrollLogin), true);
         db = DatabaseHelper.getInstance(this);
 
         etEmail = findViewById(R.id.etLoginEmail);

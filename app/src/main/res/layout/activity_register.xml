@@ -10,6 +10,7 @@
     android:scrollbars="none"
     android:padding="16dp"
     android:paddingTop="48dp"
+    android:clipToPadding="false"
     tools:context=".RegisterActivity">
 
     <LinearLayout

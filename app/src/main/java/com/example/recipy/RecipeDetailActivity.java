@@ -10,6 +10,14 @@ import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
+import androidx.core.widget.NestedScrollView;
+
+import com.example.recipy.util.InsetsHelper;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.RecyclerView;
@@ -25,9 +33,6 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.progressindicator.CircularProgressIndicator;
 import java.util.List;
 import android.view.ViewGroup;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 public class RecipeDetailActivity extends AppCompatActivity {
 
@@ -59,6 +64,8 @@ public class RecipeDetailActivity extends AppCompatActivity {
 
     private String mealId;
     private Recipe recipe;
+    private WindowInsetsControllerCompat insetsController;
+    private int statusBarTop = 0;
 
     public static void start(Context context, String mealId) {
         Intent intent = new Intent(context, RecipeDetailActivity.class);
@@ -69,6 +76,7 @@ public class RecipeDetailActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        InsetsHelper.enableEdgeToEdge(this);
 
         mealId = getIntent().getStringExtra(EXTRA_MEAL_ID);
         if (mealId == null || mealId.isEmpty()) {
@@ -108,6 +116,8 @@ public class RecipeDetailActivity extends AppCompatActivity {
         btnFavorite.setOnClickListener(v -> toggleFavorite());
         btnWatchYoutube.setOnClickListener(v -> openYoutube());
         tvMessage.setOnClickListener(v -> loadRecipe());
+        insetsController = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        insetsController.setAppearanceLightStatusBars(false);
         applyWindowInsets(btnBack);
         loadRecipe();
     }
@@ -225,18 +235,41 @@ public class RecipeDetailActivity extends AppCompatActivity {
     }
 
     private void applyWindowInsets(ImageButton btnBack) {
-        final int baseMargin = getResources().getDimensionPixelSize(R.dimen.rf_space_lg);
+        final View root = findViewById(R.id.rootDetail);
+        final View content = findViewById(R.id.layoutDetailContent);
+        final NestedScrollView scrollView = findViewById(R.id.scrollDetail);
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content), (view, windowInsets) -> {
+        final int baseMargin = getResources().getDimensionPixelSize(R.dimen.rf_space_lg);
+        final int contentLeft = content.getPaddingLeft();
+        final int contentTop = content.getPaddingTop();
+        final int contentRight = content.getPaddingRight();
+        final int contentBottom = content.getPaddingBottom();
+        final int heroVisibleHeight = getResources().getDimensionPixelSize(R.dimen.rf_detail_hero_height)
+                - getResources().getDimensionPixelSize(R.dimen.rf_detail_sheet_overlap);
+
+        scrollView.setOnScrollChangeListener((NestedScrollView.OnScrollChangeListener)
+                (v, scrollX, scrollY, oldScrollX, oldScrollY) ->
+                        updateStatusBarIcons(scrollY, heroVisibleHeight));
+
+        ViewCompat.setOnApplyWindowInsetsListener(root, (view, windowInsets) -> {
             Insets bars = windowInsets.getInsets(
                     WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            statusBarTop = bars.top;
 
             setMargins(btnBack, baseMargin + bars.left, baseMargin + bars.top, 0);
             setMargins(btnFavorite, 0, baseMargin + bars.top, baseMargin + bars.right);
-            scrollDetail.setPadding(0, 0, 0, bars.bottom);
+            content.setPadding(contentLeft + bars.left, contentTop,
+                    contentRight + bars.right, contentBottom + bars.bottom);
 
-            return windowInsets;
+            updateStatusBarIcons(scrollView.getScrollY(), heroVisibleHeight);
+            return WindowInsetsCompat.CONSUMED;
         });
+        ViewCompat.requestApplyInsets(root);
+    }
+
+    private void updateStatusBarIcons(int scrollY, int heroVisibleHeight) {
+        boolean overContent = scrollY >= heroVisibleHeight - statusBarTop;
+        insetsController.setAppearanceLightStatusBars(overContent);
     }
 
     private void setMargins(View view, int start, int top, int end) {

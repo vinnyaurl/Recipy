@@ -2,16 +2,21 @@ package com.example.recipy;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
 import com.example.recipy.database.DatabaseHelper;
 import com.example.recipy.database.SessionManager;
+import com.example.recipy.util.InsetsHelper;
 import com.google.android.material.badge.BadgeDrawable;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
@@ -29,6 +34,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        InsetsHelper.enableEdgeToEdge(this);
 
         session = new SessionManager(this);
         if (!session.isLoggedIn()) {
@@ -41,6 +47,7 @@ public class MainActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_main);
         bottomNavigation = findViewById(R.id.bottomNavigation);
+        applyWindowInsets();
 
         if (savedInstanceState == null) {
             Fragment home = new HomeFragment();
@@ -86,15 +93,32 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    private void applyWindowInsets() {
+        View root = findViewById(R.id.rootMain);
+        View container = findViewById(R.id.fragmentContainer);
+        View divider = findViewById(R.id.viewNavDivider);
+
+        ViewCompat.setOnApplyWindowInsetsListener(root, (view, windowInsets) -> {
+            Insets bars = windowInsets.getInsets(
+                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            Insets ime = windowInsets.getInsets(WindowInsetsCompat.Type.ime());
+            boolean keyboardVisible = windowInsets.isVisible(WindowInsetsCompat.Type.ime());
+
+            view.setPadding(bars.left, 0, bars.right, 0);
+            container.setPadding(0, bars.top, 0, keyboardVisible ? ime.bottom : 0);
+            bottomNavigation.setPadding(0, 0, 0, bars.bottom);
+
+            int navVisibility = keyboardVisible ? View.GONE : View.VISIBLE;
+            bottomNavigation.setVisibility(navVisibility);
+            divider.setVisibility(navVisibility);
+
+            return WindowInsetsCompat.CONSUMED;
+        });
+        ViewCompat.requestApplyInsets(root);
+    }
+
     public void navigateTo(int menuItemId) {
         bottomNavigation.setSelectedItemId(menuItemId);
-    }
-    public void openSearchWithKeyboard() {
-        navigateTo(R.id.nav_search);
-        Fragment fragment = getSupportFragmentManager().findFragmentByTag(TAG_SEARCH);
-        if (fragment instanceof SearchFragment) {
-            ((SearchFragment) fragment).focusSearchInput();
-        }
     }
 
     public void refreshFavoritesBadge() {

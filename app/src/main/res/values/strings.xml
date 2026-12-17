@@ -113,4 +113,42 @@
     <string name="home_category_title">%1$s Recipes</string>
     <string name="home_empty">No recipes found in this category.</string>
     <string name="message_tap_retry">Tap to try again.</string>
+
+    <string name="search_title_browse">Suggested Recipes</string>
+    <string name="search_category_title">%1$s Recipes</string>
+    <string name="search_error_title">Couldn\'t load recipes</string>
+    <string name="action_try_again">Try Again</string>
+
+    <plurals name="recipe_count">
+        <item quantity="one">%d recipe</item>
+        <item quantity="other">%d recipes</item>
+    </plurals>
+
+    <string name="toast_added_favorite">Added to favorites</string>
+    <string name="toast_removed_favorite">Removed from favorites</string>
+    <string name="error_open_youtube">Unable to open the video link.</string>
+
+    <plurals name="ingredient_count">
+        <item quantity="one">%d item</item>
+        <item quantity="other">%d items</item>
+    </plurals>
+
+    <string name="logout_confirm_title">Log out?</string>
+    <string name="logout_confirm_message">You can log back in anytime. Your saved favorites will stay on this device.</string>
+    <string name="action_cancel">Cancel</string>
+
+    <string name="banner_action">See ideas</string>
+    <string name="banner_categories_loading">Categories are still loading. Please try again in a moment.</string>
+    <string name="banner_category_unavailable">This category is not available right now.</string>
+
+    <string name="banner_morning_title">Good morning</string>
+    <string name="banner_morning_message">Start your day with a hearty breakfast.</string>
+    <string name="banner_midday_title">It\'s lunch time</string>
+    <string name="banner_midday_message">Hungry? Try a satisfying chicken dish.</string>
+    <string name="banner_afternoon_title">Good afternoon</string>
+    <string name="banner_afternoon_message">Something light to nibble on? Try a starter.</string>
+    <string name="banner_evening_title">Good evening</string>
+    <string name="banner_evening_message">Dinner plans? A comforting pasta never fails.</string>
+    <string name="banner_night_title">Late night craving</string>
+    <string name="banner_night_message">Treat yourself to a little dessert.</string>
 </resources>

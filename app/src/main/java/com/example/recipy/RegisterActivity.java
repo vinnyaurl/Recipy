@@ -17,6 +17,7 @@ import com.example.recipy.database.DatabaseHelper;
 import com.example.recipy.util.SimpleTextWatcher;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
+import com.example.recipy.util.InsetsHelper;
 
 public class RegisterActivity extends AppCompatActivity {
 
@@ -34,7 +35,9 @@ public class RegisterActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        InsetsHelper.enableEdgeToEdge(this);
         setContentView(R.layout.activity_register);
+        InsetsHelper.applyPadding(findViewById(R.id.scrollRegister), true);
 
         db = DatabaseHelper.getInstance(this);
 

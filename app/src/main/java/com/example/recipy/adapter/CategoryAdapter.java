@@ -44,13 +44,18 @@ public class CategoryAdapter extends RecyclerView.Adapter<CategoryAdapter.ViewHo
         return items.get(selectedPosition);
     }
 
-    public void selectByName(String name) {
+    public Category selectByName(String name) {
         for (int i = 0; i < items.size(); i++) {
             if (items.get(i).getName().equalsIgnoreCase(name)) {
                 updateSelection(i);
-                return;
+                return items.get(i);
             }
         }
+        return null;
+    }
+
+    public int getSelectedPosition() {
+        return selectedPosition;
     }
 
     public void selectAll() {

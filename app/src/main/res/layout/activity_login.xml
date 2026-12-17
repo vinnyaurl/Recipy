@@ -10,6 +10,7 @@
     android:background="@color/rf_cream"
     android:fillViewport="true"
     android:scrollbars="none"
+    android:clipToPadding="false"
     tools:context=".LoginActivity">
 
     <LinearLayout

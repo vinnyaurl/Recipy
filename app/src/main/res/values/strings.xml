@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Recipe Finder</string>
-    <string name="brand_recipe">Recipe</string>
-    <string name="brand_finder">Finder</string>
+    <string name="app_name">Recipy.</string>
+    <string name="brand_recipe">Recip</string>
+    <string name="brand_finder">y.</string>
+    <string name="home_greeting_prefix">Hello, </string>
 
     <!-- Bottom navigation -->
     <string name="nav_home">Home</string>
@@ -22,7 +23,7 @@
 
     <!-- Shared -->
     <string name="label_email">Email</string>
-    <string name="hint_email">you@example.com</string>
+    <string name="hint_email">Enter your email</string>
     <string name="label_password">Password</string>
 
     <!-- Login -->
@@ -49,8 +50,7 @@
 
     <!-- Home -->
     <string name="home_greeting_default">Hello, there</string>
-    <string name="home_headline">What would you like\nto cook today?</string>
-    <string name="home_search_hint">Search recipes...</string>
+    <string name="home_headline">What would you like to cook today?</string>
     <string name="home_categories">Categories</string>
     <string name="home_recipe_of_day">Recipe of the Day</string>
     <string name="action_random">Random</string>
@@ -60,7 +60,7 @@
 
     <!-- Search -->
     <string name="search_title">Search Recipes</string>
-    <string name="search_hint">Try \'Arrabiata\', \'Chicken\', \'Beef\'...</string>
+    <string name="search_hint">Search recipes...</string>
     <string name="search_results_title">Search Results</string>
     <string name="search_count_placeholder">0 recipes</string>
     <string name="search_empty_title">No recipes found</string>

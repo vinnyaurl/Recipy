@@ -6,9 +6,10 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/rf_cream"
-    android:padding="16dp"
-    android:paddingTop="48dp"
     android:clipToPadding="false"
+    android:fillViewport="true"
+    android:paddingTop="24dp"
+    android:paddingBottom="24dp"
     android:scrollbars="none">
 
     <LinearLayout
@@ -16,72 +17,52 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:paddingStart="@dimen/rf_screen_padding"
-        android:paddingTop="@dimen/rf_space_sm"
-        android:paddingEnd="@dimen/rf_screen_padding"
-        android:paddingBottom="@dimen/rf_space_xl">
+        android:paddingTop="8dp"
+        android:paddingEnd="@dimen/rf_screen_padding">
 
         <TextView
             android:id="@+id/tvProfileTitle"
             style="@style/TextAppearance.RF.ScreenTitle"
             android:layout_width="match_parent"
+            android:textSize="24sp"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
             android:text="@string/profile_title" />
 
-        <TextView
-            android:id="@+id/tvProfileSubtitle"
-            style="@style/TextAppearance.RF.BodySmall"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:layout_marginBottom="@dimen/rf_space_md"
-            android:text="@string/profile_subtitle" />
-
-        <!-- User identity -->
         <com.google.android.material.card.MaterialCardView
             style="@style/Widget.RF.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/rf_space_lg">
+            android:layout_marginBottom="16dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:padding="@dimen/rf_space_lg">
+                android:padding="20dp">
 
-                <TextView
-                    android:id="@+id/tvProfileInitials"
-                    style="@style/TextAppearance.RF.SectionTitle"
-                    android:layout_width="@dimen/rf_avatar_size"
-                    android:layout_height="@dimen/rf_avatar_size"
-                    android:background="@drawable/bg_avatar"
-                    android:gravity="center"
-                    android:textColor="@color/rf_primary"
-                    android:textSize="18sp"
-                    tools:text="NP" />
+                <FrameLayout
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="@drawable/bg_logo_box">
+
+                    <ImageView
+                        android:id="@+id/imgProfileLogo"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@string/cd_logo"
+                        android:src="@drawable/ic_restaurant"
+                        app:tint="@color/rf_surface" />
+                </FrameLayout>
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
+                    android:layout_marginStart="16dp"
                     android:layout_weight="1"
                     android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/tvProfileRole"
-                        style="@style/TextAppearance.RF.Overline"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="4dp"
-                        android:background="@drawable/bg_badge_role"
-                        android:paddingStart="8dp"
-                        android:paddingTop="2dp"
-                        android:paddingEnd="8dp"
-                        android:paddingBottom="2dp"
-                        android:text="@string/profile_role_badge"
-                        android:textAllCaps="true"
-                        android:textColor="@color/rf_sage" />
 
                     <TextView
                         android:id="@+id/tvProfileName"
@@ -90,6 +71,7 @@
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
                         android:maxLines="1"
+                        android:textColor="@color/rf_text_dark"
                         tools:text="Nadia Putri" />
 
                     <TextView
@@ -97,6 +79,7 @@
                         style="@style/TextAppearance.RF.BodySmall"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
                         android:ellipsize="end"
                         android:maxLines="1"
                         tools:text="nadia.putri@email.com" />
@@ -104,13 +87,11 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Saved favorites counter -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardSavedFavorites"
             style="@style/Widget.RF.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/rf_space_lg"
             android:clickable="true"
             android:focusable="true">
 
@@ -119,35 +100,26 @@
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingStart="@dimen/rf_space_lg"
-                android:paddingTop="@dimen/rf_space_md"
-                android:paddingEnd="@dimen/rf_space_lg"
-                android:paddingBottom="@dimen/rf_space_md">
+                android:padding="20dp">
 
-                <FrameLayout
-                    android:layout_width="@dimen/rf_icon_box_size"
-                    android:layout_height="@dimen/rf_icon_box_size"
-                    android:background="@drawable/bg_icon_box_primary_soft">
-
-                    <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:layout_gravity="center"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/ic_favorite"
-                        app:tint="@color/rf_primary_deep" />
-                </FrameLayout>
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_favorite"
+                    app:tint="@color/rf_primary_deep" />
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/rf_space_md"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="12dp"
                     android:layout_weight="1"
                     android:orientation="vertical">
 
                     <TextView
                         android:id="@+id/tvSavedTitle"
-                        style="@style/TextAppearance.RF.Label"
+                        style="@style/TextAppearance.RF.CardTitle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/profile_saved_title" />
@@ -157,194 +129,34 @@
                         style="@style/TextAppearance.RF.Caption"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
                         android:text="@string/profile_saved_subtitle" />
                 </LinearLayout>
 
                 <TextView
                     android:id="@+id/tvFavoriteCount"
-                    style="@style/TextAppearance.RF.Label"
+                    style="@style/TextAppearance.RF.SectionTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/rf_space_sm"
-                    android:background="@drawable/bg_pill_count"
-                    android:minWidth="28dp"
-                    android:gravity="center"
-                    android:paddingStart="10dp"
-                    android:paddingTop="2dp"
-                    android:paddingEnd="10dp"
-                    android:paddingBottom="2dp"
                     android:text="0"
+                    android:textColor="@color/rf_primary_deep"
+                    android:textSize="22sp"
                     tools:ignore="HardcodedText"
-                    tools:text="2" />
-
-                <ImageView
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:layout_marginStart="6dp"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/ic_chevron_right"
-                    app:tint="@color/rf_text_secondary" />
+                    tools:text="12" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- About Recipe Finder -->
-        <com.google.android.material.card.MaterialCardView
-            style="@style/Widget.RF.Card"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/rf_space_lg">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="@dimen/rf_space_lg">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <FrameLayout
-                        android:layout_width="@dimen/rf_icon_box_size_small"
-                        android:layout_height="@dimen/rf_icon_box_size_small"
-                        android:background="@drawable/bg_icon_box_solid">
-
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:layout_gravity="center"
-                            android:importantForAccessibility="no"
-                            android:src="@drawable/ic_restaurant"
-                            app:tint="@color/rf_surface" />
-                    </FrameLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="10dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tvAboutTitle"
-                            style="@style/TextAppearance.RF.CardTitle"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/profile_about_title" />
-
-                        <TextView
-                            android:id="@+id/tvAboutVersion"
-                            style="@style/TextAppearance.RF.Caption"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/profile_about_version" />
-                    </LinearLayout>
-                </LinearLayout>
-
-                <TextView
-                    android:id="@+id/tvAboutBody"
-                    style="@style/TextAppearance.RF.BodySmall"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:lineSpacingExtra="3dp"
-                    android:text="@string/profile_about_body" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- TheMealDB API -->
-        <com.google.android.material.card.MaterialCardView
-            style="@style/Widget.RF.Card"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/rf_screen_padding">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="@dimen/rf_space_lg">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <FrameLayout
-                        android:layout_width="@dimen/rf_icon_box_size_small"
-                        android:layout_height="@dimen/rf_icon_box_size_small"
-                        android:background="@drawable/bg_icon_box_sage_soft">
-
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:layout_gravity="center"
-                            android:importantForAccessibility="no"
-                            android:src="@drawable/ic_database"
-                            app:tint="@color/rf_sage" />
-                    </FrameLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="10dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tvApiTitle"
-                            style="@style/TextAppearance.RF.CardTitle"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/profile_api_title" />
-
-                        <TextView
-                            android:id="@+id/tvApiSubtitle"
-                            style="@style/TextAppearance.RF.Caption"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/profile_api_subtitle" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:id="@+id/tvApiTag"
-                        style="@style/TextAppearance.RF.Overline"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/rf_space_sm"
-                        android:background="@drawable/bg_badge_tag"
-                        android:paddingStart="8dp"
-                        android:paddingTop="2dp"
-                        android:paddingEnd="8dp"
-                        android:paddingBottom="2dp"
-                        android:text="@string/profile_api_tag"
-                        android:textColor="@color/rf_sage" />
-                </LinearLayout>
-
-                <TextView
-                    android:id="@+id/tvApiBody"
-                    style="@style/TextAppearance.RF.BodySmall"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:lineSpacingExtra="3dp"
-                    android:text="@string/profile_api_body" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Logout -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLogout"
             style="@style/Widget.RF.Button.Logout"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="@dimen/rf_button_height"
+            android:layout_marginTop="24dp"
             android:text="@string/action_logout"
             app:icon="@drawable/ic_logout"
             app:iconGravity="textStart"
-            app:iconPadding="@dimen/rf_space_sm"
+            app:iconPadding="8dp"
             app:iconSize="18dp" />
+
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

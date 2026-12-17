@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One numbered cooking step. -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/cardInstruction"
@@ -11,8 +10,9 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="top"
         android:orientation="horizontal"
-        android:padding="14dp">
+        android:padding="16dp">
 
         <TextView
             android:id="@+id/tvStepNumber"
@@ -29,10 +29,13 @@
             style="@style/TextAppearance.RF"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/rf_space_md"
+            android:layout_marginStart="12dp"
             android:layout_weight="1"
-            android:lineSpacingExtra="3dp"
-            android:textSize="13sp"
+            android:includeFontPadding="true"
+            android:lineSpacingMultiplier="1.2"
+            android:paddingBottom="4dp"
+            android:textColor="@color/rf_text_dark"
+            android:textSize="14sp"
             tools:text="Bring a large pot of water to a boil. Add kosher salt to the boiling water, then add the pasta." />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

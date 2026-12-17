@@ -19,7 +19,6 @@ public class ProfileFragment extends Fragment {
     private DatabaseHelper db;
     private SessionManager session;
 
-    private TextView tvInitials;
     private TextView tvName;
     private TextView tvEmail;
     private TextView tvFavoriteCount;
@@ -35,7 +34,6 @@ public class ProfileFragment extends Fragment {
         db = DatabaseHelper.getInstance(requireContext());
         session = new SessionManager(requireContext());
 
-        tvInitials = view.findViewById(R.id.tvProfileInitials);
         tvName = view.findViewById(R.id.tvProfileName);
         tvEmail = view.findViewById(R.id.tvProfileEmail);
         tvFavoriteCount = view.findViewById(R.id.tvFavoriteCount);
@@ -82,7 +80,6 @@ public class ProfileFragment extends Fragment {
 
         tvName.setText(name);
         tvEmail.setText(email);
-        tvInitials.setText(session.getInitials());
         tvFavoriteCount.setText(String.valueOf(db.getFavoriteCount(email)));
     }
 
